@@ -1,4 +1,4 @@
-FROM misotolar/alpine:3.23.2
+FROM misotolar/alpine:3.24.2
 
 LABEL org.opencontainers.image.url="https://github.com/misotolar/docker-unoserver"
 LABEL org.opencontainers.image.description="Unoserver Alpine Linux image"
