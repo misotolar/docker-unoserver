@@ -1,4 +1,4 @@
-FROM misotolar/alpine:3.24.2
+FROM misotolar/alpine:3.25.0
 
 LABEL org.opencontainers.image.url="https://github.com/misotolar/docker-unoserver"
 LABEL org.opencontainers.image.description="Unoserver Alpine Linux image"
@@ -13,6 +13,7 @@ ADD https://github.com/jimparis/qr-font/releases/download/v$QRFONT_VERSION/qrfon
 
 ENV INTERFACE=127.0.0.1
 ENV PORT=2003
+
 ENV UNO_INTERFACE=127.0.0.1
 ENV UNO_PORT=2002
 
@@ -36,9 +37,9 @@ RUN set -ex; \
         /var/tmp/* \
         /tmp/*
 
-COPY resources/javasettings.xml /usr/lib/libreoffice/share/config/javasettings_Linux_X86_64.xml
 COPY resources/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY resources/fontconfig.conf /etc/fonts/local.conf
+COPY resources/javasettings.xml /usr/lib/libreoffice/share/config/javasettings_Linux_X86_64.xml
 
 VOLUME /usr/local/fonts
 

@@ -1,6 +1,6 @@
 when:
 
-  - event: push
+  - event: [push, manual]
 
 variables:
   - &repo "misotolar/unoserver"
@@ -25,14 +25,14 @@ clone:
 steps:
 
   - name: version
-    image: mwalbeck/determine-docker-tags:0.1
+    image: mwalbeck/determine-docker-tags
     pull: true
     environment:
       APP_NAME: "UNOSERVER"
+      CUSTOM_TAGS: "${CI_COMMIT_SHA:0:8},latest"
       VERSION_TYPE: "docker_env"
       INCLUDE_SUFFIX: "no"
       INCLUDE_MAJOR: "no"
-      CUSTOM_TAGS: "${CI_COMMIT_SHA:0:8},latest"
 
   - name: shellcheck
     image: kokuwaio/shellcheck
@@ -53,6 +53,6 @@ steps:
     pull: true
     settings:
       repo: *repo
-      description: *desc
+      desc: *desc
       readme: README.md
       <<: *auth
